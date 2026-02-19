@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium AI Tools Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Almarai:wght@400;700;800&family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            background: #0B0F19;
+            color: #E0E6FF;
+            line-height: 1.6;
+            transition: background 0.3s ease;
+        }
+
+        body[lang="ar"] {
+            font-family: 'Cairo', 'Almarai', sans-serif;
+            direction: rtl;
+        }
+
+        body.light-mode {
+            background: #F8F9FC;
+            color: #1A1F3A;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(10px);
+            background: rgba(11, 15, 25, 0.8);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        body.light-mode header {
+            background: rgba(248, 249, 252, 0.8);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.15);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6496FF, #A78BFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .toggle-btn {
+            background: rgba(100, 150, 255, 0.1);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            color: #6496FF;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #6496FF, #A78BFF, #FF6BA6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body.light-mode .hero h1 {
+            background: linear-gradient(135deg, #3B5BDB, #7C3AED, #DB2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #A0A8C8;
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body.light-mode .hero p {
+            color: #6B7280;
+        }
+
+        body[lang="ar"] .hero h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3rem;
+        }
+
+        body[lang="ar"] .hero p {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: rgba(50, 70, 120, 0.1);
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .category-card:hover {
+            background: rgba(100, 150, 255, 0.15);
+            border-color: rgba(100, 150, 255, 0.6);
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(100, 150, 255, 0.3);
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #6496FF;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .category-card h3 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .category-card p {
+            font-size: 0.95rem;
+            color: #A0A8C8;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .category-card p {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body.light-mode .category-card {
+            background: rgba(100, 150, 255, 0.05);
+            border-color: rgba(100, 150, 255, 0.3);
+        }
+
+        body.light-mode .category-card:hover {
+            background: rgba(100, 150, 255, 0.12);
+            border-color: rgba(100, 150, 255, 0.7);
+        }
+
+        body.light-mode .category-card h3 {
+            color: #3B5BDB;
+        }
+
+        body.light-mode .category-card p {
+            color: #6B7280;
+        }
+
+        .tools-view {
+            display: none;
+            padding: 4rem 0;
+        }
+
+        .tools-view.active {
+            display: block;
+        }
+
+        .back-btn {
+            background: rgba(100, 150, 255, 0.1);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            color: #6496FF;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back-btn:hover {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+
+        .tools-header {
+            margin-bottom: 3rem;
+        }
+
+        .tools-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #6496FF, #A78BFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .tools-header h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: rgba(50, 70, 120, 0.1);
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .tool-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tool-card:hover {
+            background: rgba(100, 150, 255, 0.2);
+            border-color: rgba(164, 139, 255, 0.8);
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 0 40px rgba(100, 150, 255, 0.4), inset 0 0 20px rgba(100, 150, 255, 0.1);
+        }
+
+        .tool-card:hover::after {
+            opacity: 1;
+        }
+
+        .tool-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #6496FF;
+            position: relative;
+            z-index: 1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .tool-name {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .tool-desc {
+            font-size: 0.95rem;
+            color: #A0A8C8;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .tool-desc {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .tool-cta {
+            font-size: 0.85rem;
+            color: #A78BFF;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tool-card:hover .tool-cta {
+            opacity: 1;
+        }
+
+        body.light-mode .tool-card {
+            background: rgba(100, 150, 255, 0.05);
+            border-color: rgba(100, 150, 255, 0.3);
+        }
+
+        body.light-mode .tool-card:hover {
+            background: rgba(100, 150, 255, 0.15);
+            border-color: rgba(124, 58, 237, 0.8);
+            box-shadow: 0 0 40px rgba(100, 150, 255, 0.3), inset 0 0 20px rgba(100, 150, 255, 0.08);
+        }
+
+        body.light-mode .tool-name {
+            color: #3B5BDB;
+        }
+
+        body.light-mode .tool-desc {
+            color: #6B7280;
+        }
+
+        body.light-mode .tool-cta {
+            color: #7C3AED;
+        }
+
+        footer {
+            margin-top: 6rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            overflow: hidden;
+            animation: slideInFooter 0.5s ease-out;
+        }
+
+        @keyframes slideInFooter {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #6496FF, #A78BFF, transparent);
+            opacity: 0.5;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.1), rgba(167, 139, 255, 0.08));
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(100, 150, 255, 0.15);
+        }
+
+        body.light-mode .footer-content {
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.08), rgba(167, 139, 255, 0.05));
+            border-color: rgba(100, 150, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(100, 150, 255, 0.1);
+        }
+
+        #footer-text {
+            font-size: 1rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, #6496FF, #A78BFF, #FF6BA6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        body.light-mode #footer-text {
+            background: linear-gradient(135deg, #3B5BDB, #7C3AED, #DB2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-container {
+            background: linear-gradient(135deg, rgba(11, 15, 25, 0.95), rgba(50, 70, 120, 0.8));
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(100, 150, 255, 0.3);
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        body.light-mode .login-container {
+            background: linear-gradient(135deg, rgba(248, 249, 252, 0.95), rgba(200, 210, 255, 0.8));
+            border-color: rgba(100, 150, 255, 0.4);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6496FF, #A78BFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .login-header h2 {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .login-header p {
+            color: #A0A8C8;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body[lang="ar"] .login-header p {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body.light-mode .login-header p {
+            color: #6B7280;
+        }
+
+        .login-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #6496FF, #A78BFF);
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        body[lang="ar"] .login-btn {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(100, 150, 255, 0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            color: #6496FF;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        body[lang="ar"] .close-btn {
+            right: auto;
+            left: 1.5rem;
+        }
+
+        .close-btn:hover {
+            background: rgba(100, 150, 255, 0.4);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+
+        body.light-mode .close-btn {
+            background: rgba(100, 150, 255, 0.15);
+            border-color: rgba(100, 150, 255, 0.4);
+            color: #3B5BDB;
+        }
+
+        body.light-mode .login-container {
+            box-shadow: 0 20px 60px rgba(100, 150, 255, 0.2);
+        }
+
+        .main-content {
+            padding-bottom: 280px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero {
+                padding: 6rem 2rem 3rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .main-content {
+                padding-bottom: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .controls {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .toggle-btn {
+                padding: 0.45rem 0.9rem;
+                font-size: 0.85rem;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 5rem 1.5rem 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            body[lang="ar"] .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                max-width: 100%;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .category-card {
+                padding: 1.5rem;
+            }
+
+            .category-icon {
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .category-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .category-card p {
+                font-size: 0.85rem;
+            }
+
+            .tools-view {
+                padding: 2rem 0;
+            }
+
+            .back-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .tools-header {
+                margin-bottom: 1.5rem;
+            }
+
+            .tools-header h2 {
+                font-size: 1.6rem;
+            }
+
+            body[lang="ar"] .tools-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .tool-card {
+                padding: 1.2rem;
+            }
+
+            .tool-name {
+                font-size: 1.05rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .tool-desc {
+                font-size: 0.85rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .tool-cta {
+                font-size: 0.75rem;
+            }
+
+            .tool-card:hover {
+                transform: scale(1.02) translateY(-3px);
+            }
+
+            .footer-content {
+                padding: 1.8rem;
+                border-radius: 12px;
+                margin: 0 1rem;
+            }
+
+            #footer-text {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            footer {
+                margin-top: 3rem;
+                padding: 2rem 1rem;
+            }
+
+            .main-content {
+                padding-bottom: 340px;
+            }
+
+            .login-container {
+                padding: 2rem;
+                max-width: 90%;
+            }
+
+            .login-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .close-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            body[lang="ar"] .close-btn {
+                right: auto;
+                left: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .toggle-btn {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.75rem;
+            }
+
+            .controls {
+                gap: 0.8rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                margin-bottom: 0.6rem;
+            }
+
+            body[lang="ar"] .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero p {
+                font-size: 0.85rem;
+            }
+
+            .categories-grid {
+                gap: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .category-card {
+                padding: 1.2rem;
+            }
+
+            .category-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .category-card h3 {
+                font-size: 1rem;
+            }
+
+            .category-card p {
+                font-size: 0.75rem;
+            }
+
+            .back-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .tools-header h2 {
+                font-size: 1.3rem;
+            }
+
+            body[lang="ar"] .tools-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .tools-grid {
+                gap: 0.8rem;
+            }
+
+            .tool-card {
+                padding: 1rem;
+            }
+
+            .tool-name {
+                font-size: 0.95rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .tool-desc {
+                font-size: 0.8rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .footer-content {
+                padding: 1.5rem;
+                margin: 0 0.5rem;
+                border-radius: 10px;
+            }
+
+            #footer-text {
+                font-size: 0.8rem;
+                line-height: 1.5;
+            }
+
+            footer {
+                margin-top: 2.5rem;
+                padding: 1.5rem 0.5rem;
+            }
+
+            .main-content {
+                padding-bottom: 380px;
+            }
+
+            .login-container {
+                padding: 1.5rem;
+                max-width: 95%;
+            }
+
+            .login-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .login-header p {
+                font-size: 0.85rem;
+            }
+
+            .login-btn {
+                padding: 0.85rem;
+                font-size: 0.9rem;
+            }
+
+            .close-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 1.3rem;
+            }
+
+            body[lang="ar"] .hero h1 {
+                font-size: 1.2rem;
+            }
+
+            .hero p {
+                font-size: 0.8rem;
+            }
+
+            #footer-text {
+                font-size: 0.75rem;
+            }
+
+            .main-content {
+                padding-bottom: 400px;
+            }
+        }
+    </style>
+</head>
+<body lang="en">
+    <header>
+        <div class="logo" onclick="backToCategories()">AI Tools</div>
+        <div class="controls">
+            <button class="toggle-btn" onclick="toggleTheme()" id="theme-toggle">🌙 Dark</button>
+            <button class="toggle-btn" onclick="toggleLanguage()" id="lang-toggle">EN</button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="container">
+            <div id="categories-view">
+                <div class="hero">
+                    <h1 id="hero-title">Discover Premium AI Tools</h1>
+                    <p id="hero-desc">Access cutting-edge artificial intelligence solutions for every need</p>
+                </div>
+                <div class="categories-grid" id="categories-grid"></div>
+            </div>
+
+            <div id="tools-view" class="tools-view">
+                <button class="back-btn" onclick="backToCategories()" id="back-btn">← Back to Categories</button>
+                <div class="tools-header">
+                    <h2 id="tools-title"></h2>
+                </div>
+                <div class="tools-grid" id="tools-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <button class="close-btn" onclick="closeLoginModal()">×</button>
+            <div class="login-header">
+                <h2 id="login-title">Sign In</h2>
+                <p id="login-desc">Create your account to access premium features</p>
+            </div>
+            <div class="login-btn-group">
+                <button class="login-btn" onclick="redirectToLogin()" id="login-redirect-btn">Sign In</button>
+                <button class="login-btn" onclick="closeLoginModal()" style="background: rgba(100, 150, 255, 0.2); border: 1px solid rgba(100, 150, 255, 0.4); color: #6496FF;" id="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p id="footer-text">تم جمع 200 اداة ذكاء اصطناعي بواسطة المصمم والمبرمج محمود المحمد لتسهيل عملك</p>
+        </div>
+    </footer>
+
+    <script>
+        // ⚙️ ضع رابط الانتقال إلى صفحة تسجيل الدخول هنا
+        const LOGIN_REDIRECT_URL = "https://almohammsoltan-lang.github.io/login-to-200-ai-tools/";
+
+        const categories = {
+            writing: {
+                name_en: 'Writing',
+                name_ar: 'الكتابة',
+                icon: '✍️',
+                desc_en: 'AI-powered writing assistants and content generation tools',
+                desc_ar: 'مساعدو الكتابة بقوة الذكاء الاصطناعي وأدوات توليد المحتوى',
+                tools: [
+                    { name_en: 'ChatGPT', name_ar: 'تشات جي بي تي', desc_en: 'Advanced conversational AI for creative writing', desc_ar: 'ذكاء اصطناعي محادثي متقدم للكتابة الإبداعية', link: 'https://openai.com/chatgpt' },
+                    { name_en: 'Claude', name_ar: 'كلود', desc_en: 'Intelligent AI assistant for content creation', desc_ar: 'مساعد ذكاء اصطناعي ذكي لإنشاء المحتوى', link: 'https://claude.ai' },
+                    { name_en: 'Jasper', name_ar: 'جاسبر', desc_en: 'AI copywriting platform for marketing content', desc_ar: 'منصة كتابة إعلانية بالذكاء الاصطناعي', link: 'https://jasper.ai' },
+                    { name_en: 'Copy.ai', name_ar: 'كوبي أي', desc_en: 'Quick AI content generation for businesses', desc_ar: 'توليد محتوى سريع بالذكاء الاصطناعي للشركات', link: 'https://copy.ai' },
+                    { name_en: 'Writesonic', name_ar: 'رايتسونك', desc_en: 'AI writing assistant for blogs and ads', desc_ar: 'مساعد كتابة ذكاء اصطناعي للمدونات والإعلانات', link: 'https://writesonic.com' },
+                    { name_en: 'Sudowrite', name_ar: 'سودوراتي', desc_en: 'AI-powered creative writing tool', desc_ar: 'أداة الكتابة الإبداعية المدعومة بالذكاء الاصطناعي', link: 'https://sudowrite.com' },
+                    { name_en: 'Rytr', name_ar: 'رايتر', desc_en: 'Affordable AI writing assistant', desc_ar: 'مساعد كتابة ذكاء اصطناعي بأسعار معقولة', link: 'https://rytr.me' },
+                ]
+            },
+            video: {
+                name_en: 'Video',
+                name_ar: 'الفيديو',
+                icon: '🎬',
+                desc_en: 'Video generation and editing powered by AI',
+                desc_ar: 'توليد وتحرير الفيديو بقوة الذكاء الاصطناعي',
+                tools: [
+                    { name_en: 'Runway ML', name_ar: 'رانواي', desc_en: 'AI-powered video editing platform', desc_ar: 'منصة تحرير فيديو مدعومة بالذكاء الاصطناعي', link: 'https://runway.com' },
+                    { name_en: 'Synthesia', name_ar: 'سينثيسيا', desc_en: 'Create AI-generated videos with avatars', desc_ar: 'إنشاء مقاطع فيديو مولدة بذكاء اصطناعي مع صور رمزية', link: 'https://synthesia.io' },
+                    { name_en: 'Descript', name_ar: 'ديسكريبت', desc_en: 'Video editor for content creators', desc_ar: 'محرر الفيديو لمنشئي المحتوى', link: 'https://descript.com' },
+                    { name_en: 'Pictory', name_ar: 'بكتوري', desc_en: 'Turn text into engaging videos', desc_ar: 'تحويل النصوص إلى مقاطع فيديو جذابة', link: 'https://pictory.ai' },
+                    { name_en: 'Genmo', name_ar: 'جينمو', desc_en: 'Generate videos from text prompts', desc_ar: 'توليد مقاطع فيديو من موجهات نصية', link: 'https://genmo.ai' },
+                    { name_en: 'Pika', name_ar: 'بيكا', desc_en: 'Animated video generation AI', desc_ar: 'ذكاء اصطناعي لتوليد الفيديو المتحرك', link: 'https://pika.art' },
+                    { name_en: 'Fliki', name_ar: 'فليكي', desc_en: 'Video creation from text with AI voices', desc_ar: 'إنشاء الفيديو من النصوص مع أصوات ذكاء اصطناعي', link: 'https://fliki.ai' },
+                ]
+            },
+            image: {
+                name_en: 'Image Generation',
+                name_ar: 'توليد الصور',
+                icon: '🎨',
+                desc_en: 'Create stunning images with AI',
+                desc_ar: 'إنشاء صور مذهلة باستخدام الذكاء الاصطناعي',
+                tools: [
+                    { name_en: 'DALL-E 3', name_ar: 'دال-إي 3', desc_en: 'Advanced image generation from text', desc_ar: 'توليد صور متقدم من النصوص', link: 'https://openai.com/dall-e-3' },
+                    { name_en: 'Midjourney', name_ar: 'ميدجورني', desc_en: 'High-quality artistic image generation', desc_ar: 'توليد صور فنية عالية الجودة', link: 'https://midjourney.com' },
+                    { name_en: 'Stable Diffusion', name_ar: 'ستيبل ديفيوجن', desc_en: 'Open-source image synthesis model', desc_ar: 'نموذج تركيب الصور مفتوح المصدر', link: 'https://stablediffusionweb.com' },
+                    { name_en: 'Adobe Firefly', name_ar: 'أدوبي فايرفلاي', desc_en: 'Generative fill and image creation', desc_ar: 'التعبئة التوليدية وإنشاء الصور', link: 'https://firefly.adobe.com' },
+                    { name_en: 'Leonardo.AI', name_ar: 'ليوناردو أي', desc_en: 'AI image generation with fine control', desc_ar: 'توليد صور ذكاء اصطناعي مع التحكم الدقيق', link: 'https://leonardo.ai' },
+                    { name_en: 'Canva AI', name_ar: 'كانفا أي', desc_en: 'Design tool with built-in AI generation', desc_ar: 'أداة تصميم مع توليد الذكاء الاصطناعي المدمج', link: 'https://canva.com' },
+                    { name_en: 'Craiyon', name_ar: 'كريون', desc_en: 'Free AI image generator', desc_ar: 'مولد صور ذكاء اصطناعي مجاني', link: 'https://www.craiyon.com' },
+                ]
+            },
+            audio: {
+                name_en: 'Audio',
+                name_ar: 'الصوت',
+                icon: '🎵',
+                desc_en: 'AI-powered audio generation and processing',
+                desc_ar: 'توليد ومعالجة الصوت بقوة الذكاء الاصطناعي',
+                tools: [
+                    { name_en: 'ElevenLabs', name_ar: 'إليفن لابز', desc_en: 'Natural-sounding AI text-to-speech', desc_ar: 'النصوص إلى كلام طبيعي بالذكاء الاصطناعي', link: 'https://elevenlabs.io' },
+                    { name_en: 'Descript', name_ar: 'ديسكريبت', desc_en: 'Audio transcription and editing', desc_ar: 'نسخ وتحرير الصوت', link: 'https://descript.com' },
+                    { name_en: 'Synthesia Voice', name_ar: 'سينثيسيا', desc_en: 'AI voice generation for video', desc_ar: 'توليد صوت ذكاء اصطناعي للفيديو', link: 'https://synthesia.io' },
+                    { name_en: 'Murf AI', name_ar: 'مورف أي', desc_en: 'AI voice generation and dubbing', desc_ar: 'توليد الصوت والمزامنة بالذكاء الاصطناعي', link: 'https://murf.ai' },
+                    { name_en: 'Soundraw', name_ar: 'ساوند رو', desc_en: 'AI music generation tool', desc_ar: 'أداة توليد الموسيقى بالذكاء الاصطناعي', link: 'https://soundraw.io' },
+                    { name_en: 'Amper Music', name_ar: 'أمبر موسيك', desc_en: 'Royalty-free AI music creation', desc_ar: 'إنشاء موسيقى بدون حقوق بالذكاء الاصطناعي', link: 'https://www.ampermusic.com' },
+                    { name_en: 'AIVA', name_ar: 'أايفا', desc_en: 'AI music composer for films', desc_ar: 'ملحن موسيقى ذكاء اصطناعي للأفلام', link: 'https://www.aiva.ai' },
+                ]
+            },
+            coding: {
+                name_en: 'Coding',
+                name_ar: 'البرمجة',
+                icon: '💻',
+                desc_en: 'AI-powered coding assistants and tools',
+                desc_ar: 'مساعدو البرمجة والأدوات بقوة الذكاء الاصطناعي',
+                tools: [
+                    { name_en: 'GitHub Copilot', name_ar: 'جيت هاب كوپايلوت', desc_en: 'AI pair programmer for code completion', desc_ar: 'مبرمج مساعد ذكاء اصطناعي لإكمال الأكواد', link: 'https://github.com/features/copilot' },
+                    { name_en: 'TabNine', name_ar: 'تاب ناين', desc_en: 'AI code completion with deep learning', desc_ar: 'إكمال الكود بالتعلم العميق', link: 'https://www.tabnine.com' },
+                    { name_en: 'Codeium', name_ar: 'كوديام', desc_en: 'Free AI-powered code completion', desc_ar: 'إكمال الكود المدعوم بالذكاء الاصطناعي المجاني', link: 'https://codeium.com' },
+                    { name_en: 'Amazon CodeWhisperer', name_ar: 'أمازون', desc_en: 'ML-powered code suggestions', desc_ar: 'اقتراحات الكود المدعومة بالتعلم الآلي', link: 'https://aws.amazon.com/codewhisperer' },
+                    { name_en: 'ChatGPT for Code', name_ar: 'تشات جي بي تي', desc_en: 'Code debugging and generation', desc_ar: 'تصحيح الأخطاء في الأكواد والتوليد', link: 'https://openai.com/chatgpt' },
+                    { name_en: 'Replit AI', name_ar: 'ريپليت', desc_en: 'AI coding in browser IDE', desc_ar: 'البرمجة بالذكاء الاصطناعي في متصفح', link: 'https://replit.com' },
+                    { name_en: 'DeepSeek Code', name_ar: 'ديپ سيك', desc_en: 'Advanced code analysis and generation', desc_ar: 'تحليل وتوليد الأكواد المتقدم', link: 'https://www.deepseek.com' },
+                ]
+            },
+            research: {
+                name_en: 'Research',
+                name_ar: 'البحث',
+                icon: '🔬',
+                desc_en: 'AI tools for academic and market research',
+                desc_ar: 'أدوات الذكاء الاصطناعي للبحث الأكاديمي والسوق',
+                tools: [
+                    { name_en: 'Perplexity AI', name_ar: 'بيرپلکسيتي', desc_en: 'AI-powered search engine', desc_ar: 'محرك بحث مدعوم بالذكاء الاصطناعي', link: 'https://www.perplexity.ai' },
+                    { name_en: 'Connected Papers', name_ar: 'كونكتد پيپرز', desc_en: 'Visual research paper network', desc_ar: 'شبكة الأوراق البحثية البصرية', link: 'https://www.connectedpapers.com' },
+                    { name_en: 'Semantic Scholar', name_ar: 'سيمانتك', desc_en: 'AI-powered academic search', desc_ar: 'بحث أكاديمي مدعوم بالذكاء الاصطناعي', link: 'https://www.semanticscholar.org' },
+                    { name_en: 'Elicit', name_ar: 'إليسيت', desc_en: 'AI research assistant for papers', desc_ar: 'مساعد بحث ذكاء اصطناعي للأوراق', link: 'https://elicit.org' },
+                    { name_en: 'ChatGPT', name_ar: 'تشات جي بي تي', desc_en: 'General knowledge research tool', desc_ar: 'أداة البحث عن المعرفة العامة', link: 'https://openai.com/chatgpt' },
+                    { name_en: 'Google Scholar', name_ar: 'جوجل سكولار', desc_en: 'Academic publication indexing', desc_ar: 'فهرسة المنشورات الأكاديمية', link: 'https://scholar.google.com' },
+                    { name_en: 'PubMed', name_ar: 'پوب ميد', desc_en: 'Biomedical literature search', desc_ar: 'البحث عن الأدب الطبي الحيوي', link: 'https://pubmed.ncbi.nlm.nih.gov' },
+                ]
+            },
+            productivity: {
+                name_en: 'Productivity',
+                name_ar: 'الإنتاجية',
+                icon: '⚡',
+                desc_en: 'Boost productivity with AI automation',
+                desc_ar: 'زيادة الإنتاجية مع أتمتة الذكاء الاصطناعي',
+                tools: [
+                    { name_en: 'Notion AI', name_ar: 'نوشن', desc_en: 'AI-powered workspace and writing', desc_ar: 'مساحة عمل وكتابة مدعومة بالذكاء الاصطناعي', link: 'https://www.notion.so' },
+                    { name_en: 'Microsoft Copilot', name_ar: 'مايکروسافت', desc_en: 'AI assistant integrated in Office', desc_ar: 'مساعد ذكاء اصطناعي متكامل في Office', link: 'https://copilot.microsoft.com' },
+                    { name_en: 'Google Gemini', name_ar: 'جوجل جيميني', desc_en: 'AI assistant for Google Workspace', desc_ar: 'مساعد ذكاء اصطناعي لـ Google Workspace', link: 'https://gemini.google.com' },
+                    { name_en: 'Slack AI', name_ar: 'سلاك', desc_en: 'Intelligent team communication', desc_ar: 'اتصالات الفريق الذكية', link: 'https://slack.com' },
+                    { name_en: 'Calendar AI', name_ar: 'كالندر', desc_en: 'Smart meeting scheduling', desc_ar: 'جدولة الاجتماعات الذكية', link: 'https://calendar.ai' },
+                    { name_en: 'Fireflies', name_ar: 'فايرفلايز', desc_en: 'Meeting transcription and summary', desc_ar: 'نسخ وتلخيص الاجتماعات', link: 'https://fireflies.ai' },
+                    { name_en: 'Otter.ai', name_ar: 'أوتر', desc_en: 'Meeting notes and transcription', desc_ar: 'ملاحظات الاجتماعات والنسخ', link: 'https://otter.ai' },
+                ]
+            }
+        };
+
+        const translations = {
+            en: {
+                hero_title: 'Discover Premium AI Tools',
+                hero_desc: 'Access cutting-edge artificial intelligence solutions for every need',
+                back_btn: '← Back to Categories',
+                theme_toggle: '🌙 Dark',
+                theme_toggle_light: '☀️ Light',
+                login_title: 'Sign In',
+                login_desc: 'Create your account to access premium features',
+                login_btn: 'Sign In',
+                cancel_btn: 'Cancel'
+            },
+            ar: {
+                hero_title: 'اكتشف أدوات الذكاء الاصطناعي المتميزة',
+                hero_desc: 'احصل على حلول الذكاء الاصطناعي الحديثة لكل احتياج',
+                back_btn: '← العودة إلى الفئات',
+                theme_toggle: '🌙 داكن',
+                theme_toggle_light: '☀️ فاتح',
+                login_title: 'تسجيل الدخول',
+                login_desc: 'أنشئ حسابك للوصول إلى الميزات المتقدمة',
+                login_btn: 'تسجيل الدخول',
+                cancel_btn: 'إلغاء'
+            }
+        };
+
+        let currentLang = 'en';
+        let isDarkMode = true;
+
+        function updateUI() {
+            const lang = currentLang;
+            document.getElementById('hero-title').textContent = translations[lang].hero_title;
+            document.getElementById('hero-desc').textContent = translations[lang].hero_desc;
+            document.getElementById('back-btn').textContent = translations[lang].back_btn;
+            document.getElementById('theme-toggle').textContent = isDarkMode ? translations[lang].theme_toggle : translations[lang].theme_toggle_light;
+            document.getElementById('login-title').textContent = translations[lang].login_title;
+            document.getElementById('login-desc').textContent = translations[lang].login_desc;
+            document.getElementById('login-redirect-btn').textContent = translations[lang].login_btn;
+            document.getElementById('cancel-btn').textContent = translations[lang].cancel_btn;
+
+            renderCategories();
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = '';
+            Object.entries(categories).forEach(([key, cat]) => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-icon">${cat.icon}</div>
+                    <h3>${currentLang === 'en' ? cat.name_en : cat.name_ar}</h3>
+                    <p>${currentLang === 'en' ? cat.desc_en : cat.desc_ar}</p>
+                `;
+                card.onclick = () => openLoginModal();
+                grid.appendChild(card);
+            });
+        }
+
+        function showTools(categoryKey) {
+            const cat = categories[categoryKey];
+            document.getElementById('categories-view').style.display = 'none';
+            document.getElementById('tools-view').classList.add('active');
+            document.getElementById('tools-title').textContent = currentLang === 'en' ? cat.name_en : cat.name_ar;
+
+            const toolsGrid = document.getElementById('tools-grid');
+            toolsGrid.innerHTML = '';
+            cat.tools.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = 'tool-card';
+                card.innerHTML = `
+                    <div class="tool-name">${currentLang === 'en' ? tool.name_en : tool.name_ar}</div>
+                    <div class="tool-desc">${currentLang === 'en' ? tool.desc_en : tool.desc_ar}</div>
+                    <div class="tool-cta">→ Explore</div>
+                `;
+                card.onclick = () => openLoginModal();
+                toolsGrid.appendChild(card);
+            });
+        }
+
+        function backToCategories() {
+            document.getElementById('categories-view').style.display = 'block';
+            document.getElementById('tools-view').classList.remove('active');
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('light-mode');
+            updateUI();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.documentElement.lang = currentLang;
+            document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'EN' : 'AR';
+            updateUI();
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function redirectToLogin() {
+            window.location.href = LOGIN_REDIRECT_URL;
+        }
+
+        // إغلاق النافذة المنبثقة عند النقر على الخلفية
+        document.getElementById('loginModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeLoginModal();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
